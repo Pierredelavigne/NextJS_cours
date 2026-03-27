@@ -15,16 +15,23 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
-        <header style={{ padding: "1rem", borderBottom: "1px solid #ddd" }}>
-          <nav style={{ display: "flex", gap: "1rem" }}>
-            <Link href="/">Accueil</Link>
-            <Link href="/teddies">Teddies</Link>
-            <Link href="/cameras">Cameras</Link>
-            <Link href="/furniture">Furniture</Link>
-            <Link href="/cart">Panier</Link>
+        <header className="site-header">
+          <nav className="site-nav">
+            <Link href="/" className="nav-logo">
+              Orinoco
+            </Link>
+
+            <div className="nav-links">
+              <Link href="/">Accueil</Link>
+              <Link href="/teddies">Teddies</Link>
+              <Link href="/cameras">Cameras</Link>
+              <Link href="/furniture">Furniture</Link>
+              <Link href="/cart">Panier</Link>
+            </div>
           </nav>
         </header>
-        {children}
+
+        <main className="page-container">{children}</main>
       </body>
     </html>
   );

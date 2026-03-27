@@ -25,33 +25,21 @@ export default async function TeddiesPage() {
   const teddies = await getTeddies();
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Nos nounours</h1>
+    <main>
+      <h1 className="page-title">Nos nounours</h1>
 
-      <div style={{ display: "grid", gap: "1.5rem", marginTop: "2rem" }}>
+      <div className="products-grid">
         {teddies.map((teddy) => (
-          <div
-            key={teddy._id}
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "12px",
-              padding: "1rem",
-            }}
-          >
-            <img
-              src={teddy.imageUrl}
-              alt={teddy.name}
-              width={220}
-              style={{ borderRadius: "8px" }}
-            />
+          <article key={teddy._id} className="product-card">
+            <img src={teddy.imageUrl} alt={teddy.name} />
             <h2>{teddy.name}</h2>
             <p>{teddy.description}</p>
-            <p>{(teddy.price / 100).toFixed(2)} €</p>
+            <p className="product-price">{(teddy.price / 100).toFixed(2)} €</p>
 
-            <Link href={`/product/teddies/${teddy._id}`}>
+            <Link href={`/product/teddies/${teddy._id}`} className="product-link">
               Voir le détail
             </Link>
-          </div>
+          </article>
         ))}
       </div>
     </main>

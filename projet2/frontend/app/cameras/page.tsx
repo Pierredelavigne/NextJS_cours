@@ -25,33 +25,21 @@ export default async function CamerasPage() {
   const cameras = await getCameras();
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Nos caméras</h1>
+    <main>
+      <h1 className="page-title">Nos caméras</h1>
 
-      <div style={{ display: "grid", gap: "1.5rem", marginTop: "2rem" }}>
+      <div className="products-grid">
         {cameras.map((camera) => (
-          <div
-            key={camera._id}
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "12px",
-              padding: "1rem",
-            }}
-          >
-            <img
-              src={camera.imageUrl}
-              alt={camera.name}
-              width={220}
-              style={{ borderRadius: "8px" }}
-            />
+          <article key={camera._id} className="product-card">
+            <img src={camera.imageUrl} alt={camera.name} />
             <h2>{camera.name}</h2>
             <p>{camera.description}</p>
-            <p>{(camera.price / 100).toFixed(2)} €</p>
+            <p className="product-price">{(camera.price / 100).toFixed(2)} €</p>
 
-            <Link href={`/product/cameras/${camera._id}`}>
+            <Link href={`/product/cameras/${camera._id}`} className="product-link">
               Voir le détail
             </Link>
-          </div>
+          </article>
         ))}
       </div>
     </main>

@@ -35,33 +35,27 @@ export default function CartPage() {
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Mon panier</h1>
+    <main>
+      <h1 className="page-title">Mon panier</h1>
 
       {cart.length === 0 ? (
-        <div style={{ marginTop: "2rem" }}>
+        <div className="detail-card">
           <p>Ton panier est vide.</p>
-          <Link href="/">Retour à l’accueil</Link>
+          <div className="action-row">
+            <Link href="/" className="product-link">
+              Retour à l’accueil
+            </Link>
+          </div>
         </div>
       ) : (
         <>
-          <div style={{ display: "grid", gap: "1rem", marginTop: "2rem" }}>
+          <div className="cart-grid">
             {cart.map((item, index) => (
-              <div
+              <article
                 key={`${item._id}-${item.selectedOption}-${index}`}
-                style={{
-                  border: "1px solid #ccc",
-                  borderRadius: "12px",
-                  padding: "1rem",
-                }}
+                className="cart-card"
               >
-                <img
-                  src={item.imageUrl}
-                  alt={item.name}
-                  width={180}
-                  style={{ borderRadius: "8px" }}
-                />
-
+                <img src={item.imageUrl} alt={item.name} />
                 <h2>{item.name}</h2>
                 <p>Catégorie : {item.category}</p>
                 <p>Option : {item.selectedOption || "Aucune"}</p>
@@ -69,48 +63,26 @@ export default function CartPage() {
                 <p>Prix unitaire : {(item.price / 100).toFixed(2)} €</p>
                 <p>Sous-total : {((item.price * item.quantity) / 100).toFixed(2)} €</p>
 
-                <button
-                  onClick={() => removeFromCart(index)}
-                  style={{
-                    marginTop: "1rem",
-                    padding: "0.6rem 1rem",
-                    borderRadius: "8px",
-                    border: "none",
-                    cursor: "pointer",
-                  }}
-                >
-                  Supprimer
-                </button>
-              </div>
+                <div className="action-row">
+                  <button
+                    onClick={() => removeFromCart(index)}
+                    className="button-danger"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+              </article>
             ))}
           </div>
 
-          <h2 style={{ marginTop: "2rem" }}>
-            Total : {(total / 100).toFixed(2)} €
-          </h2>
+          <h2 className="cart-total">Total : {(total / 100).toFixed(2)} €</h2>
 
-          <div style={{ display: "flex", gap: "1rem", marginTop: "1.5rem" }}>
-            <button
-              onClick={clearCart}
-              style={{
-                padding: "0.8rem 1.2rem",
-                borderRadius: "8px",
-                border: "none",
-                cursor: "pointer",
-              }}
-            >
+          <div className="action-row">
+            <button onClick={clearCart} className="button-soft">
               Vider le panier
             </button>
 
-            <Link
-              href="/checkout"
-              style={{
-                padding: "0.8rem 1.2rem",
-                borderRadius: "8px",
-                textDecoration: "none",
-                border: "1px solid #ccc",
-              }}
-            >
+            <Link href="/checkout" className="checkout-link product-link">
               Passer la commande
             </Link>
           </div>

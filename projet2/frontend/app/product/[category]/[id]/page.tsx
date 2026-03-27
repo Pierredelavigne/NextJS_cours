@@ -34,40 +34,39 @@ export default async function ProductDetailPage({
   const options = product.colors || product.lenses || product.varnish || [];
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>{product.name}</h1>
+    <main>
+      <h1 className="page-title">{product.name}</h1>
 
-      <img
-        src={product.imageUrl}
-        alt={product.name}
-        width={320}
-        style={{ borderRadius: "12px" }}
-      />
+      <div className="detail-wrapper">
+        <article className="detail-card">
+          <img src={product.imageUrl} alt={product.name} />
 
-      <p style={{ marginTop: "1rem" }}>{product.description}</p>
-      <p style={{ fontWeight: "bold" }}>{(product.price / 100).toFixed(2)} €</p>
+          <p>{product.description}</p>
+          <p className="detail-price">{(product.price / 100).toFixed(2)} €</p>
 
-      {options.length > 0 && (
-        <>
-          <h2>Options disponibles</h2>
-          <ul>
-            {options.map((option) => (
-              <li key={option}>{option}</li>
-            ))}
-          </ul>
-        </>
-      )}
+          {options.length > 0 && (
+            <>
+              <h2 className="spaced-top">Options disponibles</h2>
+              <ul className="options-list">
+                {options.map((option) => (
+                  <li key={option}>{option}</li>
+                ))}
+              </ul>
+            </>
+          )}
 
-      <AddToCartButton
-        product={{
-          _id: product._id,
-          name: product.name,
-          price: product.price,
-          imageUrl: product.imageUrl,
-          category,
-          options,
-        }}
-      />
+          <AddToCartButton
+            product={{
+              _id: product._id,
+              name: product.name,
+              price: product.price,
+              imageUrl: product.imageUrl,
+              category,
+              options,
+            }}
+          />
+        </article>
+      </div>
     </main>
   );
 }

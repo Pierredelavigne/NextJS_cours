@@ -25,33 +25,21 @@ export default async function FurniturePage() {
   const furniture = await getFurniture();
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Nos meubles</h1>
+    <main>
+      <h1 className="page-title">Nos meubles</h1>
 
-      <div style={{ display: "grid", gap: "1.5rem", marginTop: "2rem" }}>
+      <div className="products-grid">
         {furniture.map((item) => (
-          <div
-            key={item._id}
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "12px",
-              padding: "1rem",
-            }}
-          >
-            <img
-              src={item.imageUrl}
-              alt={item.name}
-              width={220}
-              style={{ borderRadius: "8px" }}
-            />
+          <article key={item._id} className="product-card">
+            <img src={item.imageUrl} alt={item.name} />
             <h2>{item.name}</h2>
             <p>{item.description}</p>
-            <p>{(item.price / 100).toFixed(2)} €</p>
+            <p className="product-price">{(item.price / 100).toFixed(2)} €</p>
 
-            <Link href={`/product/furniture/${item._id}`}>
+            <Link href={`/product/furniture/${item._id}`} className="product-link">
               Voir le détail
             </Link>
-          </div>
+          </article>
         ))}
       </div>
     </main>

@@ -57,12 +57,15 @@ export default function AddToCartButton({
   };
 
   return (
-    <div style={{ marginTop: "1.5rem" }}>
+    <div className="spaced-top">
       {product.options && product.options.length > 0 && (
-        <div style={{ marginBottom: "1rem" }}>
-          <label htmlFor="option">Choisir une option : </label>
+        <div className="spaced-top">
+          <label htmlFor="option" className="muted-text">
+            Choisir une option :
+          </label>
           <select
             id="option"
+            className="select-input spaced-top"
             value={selectedOption}
             onChange={(e) => setSelectedOption(e.target.value)}
           >
@@ -75,7 +78,11 @@ export default function AddToCartButton({
         </div>
       )}
 
-      <button onClick={handleAddToCart}>Ajouter au panier</button>
+      <div className="action-row">
+        <button onClick={handleAddToCart} className="primary-btn">
+          Ajouter au panier
+        </button>
+      </div>
     </div>
   );
 }
